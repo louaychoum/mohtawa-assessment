@@ -42,7 +42,7 @@ matchRoutes.post('/', validateBody(MatchRequestSchema), async (req, res, next) =
 
     if (filters?.requiredSkills && filters.requiredSkills.length > 0) {
       filteredCreatives = filteredCreatives.filter(c =>
-        filters.requiredSkills!.some(skill =>
+        filters.requiredSkills!.some((skill: string) =>
           c.skills.some(creativeSkill =>
             creativeSkill.toLowerCase().includes(skill.toLowerCase())
           )

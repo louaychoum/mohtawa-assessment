@@ -1,6 +1,7 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
+import { z } from 'zod';
 import { Brief, Creative, MatchResult, ApiResponse } from '../types';
 import { MatchingService, MatchingWeights, MatchingMetrics } from '../services/matchingService';
 import { validateBody, MatchRequestSchema, BriefSchema } from '../utils/validation';
@@ -236,5 +237,3 @@ matchRoutes.get('/stats', (req, res) => {
   res.status(200).json(response);
 });
 
-// Import z for validation
-import { z } from 'zod';

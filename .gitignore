@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+build/
+coverage/
+.claude
+CLAUDE.md

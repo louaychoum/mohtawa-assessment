@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Campaign Draft",
+  "description": "AI-generated marketing campaign draft",
+  "type": "object",
+  "properties": {
+    "briefId": {
+      "type": "string",
+      "description": "Associated brief identifier"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Concept title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed concept description"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Why this concept works for the audience"
+          }
+        },
+        "required": ["title", "description"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Campaign concept ideas"
+    },
+    "contentPlan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": ["social", "web", "email", "outdoor", "tv", "radio", "print"],
+            "description": "Marketing channel"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["photo", "video", "design"],
+            "description": "Content format"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of assets needed"
+          },
+          "frequency": {
+            "type": "string",
+            "description": "Publishing frequency"
+          }
+        },
+        "required": ["channel", "format", "count"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "description": "Content production plan"
+    },
+    "ctas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Call-to-action suggestions"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Relevant keywords and tags"
+    },
+    "estimatedReach": {
+      "type": "string",
+      "description": "Estimated audience reach"
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key performance indicators"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Campaign generation timestamp"
+    }
+  },
+  "required": [
+    "concepts",
+    "contentPlan",
+    "ctas",
+    "keywords"
+  ],
+  "additionalProperties": false
+}

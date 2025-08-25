@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Mohtawa Marketing Brief Builder API",
+    "description": "Complete API collection for testing the Mohtawa brief builder and creative matching system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Example Brief",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/briefs/example",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "briefs", "example"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Brand Categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/briefs/categories",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "briefs", "categories"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Countries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/briefs/countries",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "briefs", "countries"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Brief & Generate Campaign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"businessObjective\": \"Launch a new luxury skincare line targeting affluent women in the UAE, focusing on anti-aging benefits and premium positioning in the competitive beauty market.\",\n  \"brandCategory\": \"fashion\",\n  \"targetAudience\": {\n    \"country\": \"UAE\",\n    \"region\": \"Dubai\",\n    \"demographics\": \"Affluent women, professionals and entrepreneurs\",\n    \"ageRange\": \"28-45\",\n    \"interests\": [\"luxury beauty\", \"skincare\", \"wellness\", \"premium lifestyle\"]\n  },\n  \"channels\": [\"social\", \"web\", \"email\"],\n  \"formats\": [\"photo\", \"video\"],\n  \"toneOfVoice\": \"Luxurious, sophisticated, empowering, and trustworthy\",\n  \"timeline\": \"3 months campaign launch\",\n  \"budgetBand\": \"premium\",\n  \"brandAssets\": {\n    \"colors\": [\"#C9A96E\", \"#FFFFFF\", \"#000000\"],\n    \"references\": [\"Chanel\", \"La Mer\", \"SK-II\"],\n    \"guidelines\": \"Maintain elegant, minimalist aesthetic. Use high-quality imagery. Emphasize premium ingredients and scientific backing.\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/briefs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "briefs"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find Matching Creatives",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brief\": {\n    \"businessObjective\": \"Launch a new luxury skincare line targeting affluent women in the UAE\",\n    \"brandCategory\": \"fashion\",\n    \"targetAudience\": {\n      \"country\": \"UAE\",\n      \"region\": \"Dubai\",\n      \"demographics\": \"Affluent women, professionals\",\n      \"ageRange\": \"28-45\",\n      \"interests\": [\"luxury beauty\", \"skincare\"]\n    },\n    \"channels\": [\"social\", \"web\"],\n    \"formats\": [\"photo\", \"video\"],\n    \"toneOfVoice\": \"Luxurious and sophisticated\",\n    \"timeline\": \"3 months\",\n    \"budgetBand\": \"premium\"\n  },\n  \"filters\": {\n    \"minRating\": 4.0,\n    \"maxBudget\": \"premium\",\n    \"requiredSkills\": [\"fashion photography\", \"beauty\"]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/match",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "match"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test Matching Algorithm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/match/test",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "match", "test"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Matching Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/match/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "match", "stats"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validate Brief",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"businessObjective\": \"Test validation\",\n  \"brandCategory\": \"tech\",\n  \"targetAudience\": {\n    \"country\": \"UAE\"\n  },\n  \"channels\": [\"social\"],\n  \"formats\": [\"photo\"],\n  \"toneOfVoice\": \"Professional\",\n  \"timeline\": \"2 weeks\",\n  \"budgetBand\": \"medium\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/briefs/validate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "briefs", "validate"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

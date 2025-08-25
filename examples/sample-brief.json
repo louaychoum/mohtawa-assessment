@@ -1,0 +1,21 @@
+{
+  "businessObjective": "Launch a new luxury skincare line targeting affluent women in the UAE, focusing on anti-aging benefits and premium positioning in the competitive beauty market.",
+  "brandCategory": "fashion",
+  "targetAudience": {
+    "country": "UAE",
+    "region": "Dubai",
+    "demographics": "Affluent women, professionals and entrepreneurs",
+    "ageRange": "28-45",
+    "interests": ["luxury beauty", "skincare", "wellness", "premium lifestyle"]
+  },
+  "channels": ["social", "web", "email"],
+  "formats": ["photo", "video"],
+  "toneOfVoice": "Luxurious, sophisticated, empowering, and trustworthy",
+  "timeline": "3 months campaign launch",
+  "budgetBand": "premium",
+  "brandAssets": {
+    "colors": ["#C9A96E", "#FFFFFF", "#000000"],
+    "references": ["Chanel", "La Mer", "SK-II"],
+    "guidelines": "Maintain elegant, minimalist aesthetic. Use high-quality imagery. Emphasize premium ingredients and scientific backing."
+  }
+}
